@@ -48,8 +48,13 @@
 		toBrowser({ type: "items", source: p.source, items: p.items || [], total: p.total });
 	});
 
+	// No named target - see ciderOpenConnection in cider-connection.js.
 	window.ciderBrowseLibrary = function () {
-		browserWin = window.open("library-browser.html", "ciderLibrary", "width=920,height=660");
+		if (browserWin && !browserWin.closed) {
+			browserWin.focus();
+			return;
+		}
+		browserWin = window.open("library-browser.html", "", "width=920,height=660");
 	};
 
 	document.addEventListener("DOMContentLoaded", function () {

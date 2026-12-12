@@ -77,8 +77,15 @@
 		}
 	});
 
+	// No named target: OpenDeck sends named-target opens to the system browser,
+	// where the window can't reach this PI. "" still opens a popup in Stream
+	// Deck, so reuse an open one the way the named target used to.
 	window.ciderOpenConnection = function () {
-		connWin = window.open("connection-window.html", "ciderSettings", "width=400,height=520");
+		if (connWin && !connWin.closed) {
+			connWin.focus();
+			return;
+		}
+		connWin = window.open("connection-window.html", "", "width=400,height=520");
 	};
 
 	document.addEventListener("DOMContentLoaded", function () {
